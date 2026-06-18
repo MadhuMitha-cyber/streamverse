@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamVerse</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">StreamVerse</div>
+
+<ul class="nav-links">
+<li><a href="#">Home</a></li>
+<li><a href="#movies">Movies</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+
+<div class="nav-buttons">
+    <button class="theme-btn" onclick="toggleTheme()">
+🌙
+</button>
+<button class="signin-btn" onclick="openLogin()">
+Sign In
+</button>
+
+<button class="join-btn" onclick="openSignup()">
+Join Now
+</button>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1>
+Unlimited Movies,<br>
+TV Shows & More
+</h1>
+
+<p>
+Watch Anywhere. Cancel Anytime.
+</p>
+
+<div class="email-box">
+
+<input type="email"
+placeholder="Enter your email">
+
+<button onclick="startWatching()">
+Get Started
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="hero-stats">
+
+<div class="stat">
+<h3>10M+</h3>
+<p>Users</p>
+</div>
+
+<div class="stat">
+<h3>5000+</h3>
+<p>Movies</p>
+</div>
+
+<div class="stat">
+<h3>120+</h3>
+<p>Countries</p>
+</div>
+
+</div>
+<!-- POPULAR CATEGORIES -->
+
+<section class="section">
+
+<h2>Popular Categories</h2>
+
+<div class="categories">
+
+<div class="category-card">🎬 Action</div>
+<div class="category-card">🔥 Adventure</div>
+<div class="category-card">🎭 Drama</div>
+<div class="category-card">👻 Horror</div>
+<div class="category-card">❤️ Romance</div>
+<div class="category-card">🕵️ Thriller</div>
+
+</div>
+
+</section>
+<section class="section">
+
+<h2>Search Movies</h2>
+
+<input
+type="text"
+id="searchInput"
+placeholder="Search Movies..."
+class="search-box"
+onkeyup="searchMovies()">
+
+</section>
+
+
+<!-- MOVIES -->
+
+<section id="movies" class="section">
+
+<h2>Trending Now</h2>
+
+<div class="movie-grid">
+
+<div class="movie-card" data-title="shadow force"
+onclick="movieInfo('Shadow Force')">
+
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800">
+<span class="rating">⭐ 8.9</span>
+
+<h3>Shadow Force</h3>
+
+<button onclick="addWatchlist('Shadow Force');event.stopPropagation();">
+❤️ Watchlist
+</button>
+
+</div>
+
+<div class="movie-card" data-title="dark planet"
+onclick="movieInfo('Dark Planet')">
+
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800">
+<span class="rating">⭐ 8.5</span>
+
+<h3>Dark Planet</h3>
+
+<button onclick="addWatchlist('Dark Planet');event.stopPropagation();">
+❤️ Watchlist
+</button>
+
+</div>
+
+<div class="movie-card" data-title="last horizon"
+onclick="movieInfo('Last Horizon')">
+
+<img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800">
+<span class="rating">⭐ 9.1</span>
+
+<h3>Last Horizon</h3>
+
+<button onclick="addWatchlist('Last Horizon');event.stopPropagation();">
+❤️ Watchlist
+</button>
+
+</div>
+
+<div class="movie-card" data-title="cyber hunt"
+onclick="movieInfo('Cyber Hunt')">
+
+<img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800">
+<span class="rating">⭐ 8.7</span>
+
+<h3>Cyber Hunt</h3>
+
+<button onclick="addWatchlist('Cyber Hunt');event.stopPropagation();">
+❤️ Watchlist
+</button>
+
+</div>
+
+</div>
+<!-- CONTINUE WATCHING -->
+
+<section class="section">
+
+<h2>Continue Watching</h2>
+
+<div class="continue-slider">
+
+<div class="continue-card">
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800">
+<p>Shadow Force</p>
+</div>
+
+<div class="continue-card">
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800">
+<p>Dark Planet</p>
+</div>
+
+<div class="continue-card">
+<img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800">
+<p>Last Horizon</p>
+</div>
+
+<div class="continue-card">
+<img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800">
+<p>Cyber Hunt</p>
+</div>
+
+<div class="continue-card">
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800">
+<p>The Kingdom</p>
+</div>
+
+</div>
+
+</section>
+<!-- NEW RELEASES -->
+
+<section class="section">
+
+<h2>🆕 New Releases This Week</h2>
+
+<div class="release-grid">
+
+<div class="release-card">
+<span class="new-badge">NEW</span>
+<img src="https://picsum.photos/400/600?21">
+<h3>Iron Legacy</h3>
+</div>
+
+<div class="release-card">
+<span class="new-badge">NEW</span>
+<img src="https://picsum.photos/400/600?22">
+<h3>Red Horizon</h3>
+</div>
+
+<div class="release-card">
+<span class="new-badge">NEW</span>
+<img src="https://picsum.photos/400/600?23">
+<h3>Silent Code</h3>
+</div>
+
+<div class="release-card">
+<span class="new-badge">NEW</span>
+<img src="https://picsum.photos/400/600?24">
+<h3>The Last Signal</h3>
+</div>
+
+</div>
+
+</section>
+<!-- TOP 10 MOVIES -->
+
+<section class="section">
+
+<h2>Top 10 Movies Today</h2>
+
+<div class="top10-grid">
+
+<div class="top-card">
+<span class="rank">1</span>
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800">
+<h3>Shadow Force</h3>
+</div>
+
+<div class="top-card">
+<span class="rank">2</span>
+<img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800">
+<h3>Dark Planet</h3>
+</div>
+
+<div class="top-card">
+<span class="rank">3</span>
+<img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800">
+<h3>Last Horizon</h3>
+</div>
+
+<div class="top-card">
+<span class="rank">4</span>
+<img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=800">
+<h3>Cyber Hunt</h3>
+</div>
+
+<div class="top-card">
+<span class="rank">5</span>
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=800">
+<h3>The Kingdom</h3>
+</div>
+
+</div>
+
+</section>
+<!-- FEATURED MOVIE -->
+
+<section class="featured">
+
+<div class="featured-content">
+
+<span>StreamVerse Original</span>
+
+<h1>Shadow Force</h1>
+
+<p>
+An elite team must stop a cyber attack that threatens the world.
+</p>
+
+<button onclick="movieInfo('Shadow Force')">
+Watch Trailer
+</button>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="section dark-section">
+
+<h2>Why StreamVerse?</h2>
+
+<div class="features">
+
+<div class="feature-box">
+<h3>4K Streaming</h3>
+<p>Ultra HD movie experience.</p>
+</div>
+
+<div class="feature-box">
+<h3>Download Offline</h3>
+<p>Watch anytime without internet.</p>
+</div>
+
+<div class="feature-box">
+<h3>Multi Device</h3>
+<p>Mobile, TV, Laptop & Tablet.</p>
+</div>
+
+</div>
+
+</section>
+<!-- TESTIMONIALS -->
+
+<section class="section">
+
+<h2>What Our Users Say</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial-card">
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<p>
+"Best streaming platform I've ever used. The interface is super clean."
+</p>
+
+<h4>- Alex</h4>
+
+</div>
+
+<div class="testimonial-card">
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<p>
+"Great movie collection and amazing streaming quality."
+</p>
+
+<h4>- Sarah</h4>
+
+</div>
+
+<div class="testimonial-card">
+
+<div class="stars">⭐⭐⭐⭐⭐</div>
+
+<p>
+"I love the recommendations and watchlist feature."
+</p>
+
+<h4>- John</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing" class="section">
+
+<h2>Choose Your Plan</h2>
+
+<div class="pricing-grid">
+
+<div class="plan">
+
+<h3>Basic</h3>
+
+<div class="price">₹199</div>
+
+<p>720P Quality</p>
+
+<button onclick="choosePlan('Basic')">
+Choose
+</button>
+
+</div>
+
+<div class="plan">
+
+<h3>Standard</h3>
+
+<div class="price">₹499</div>
+
+<p>1080P Quality</p>
+
+<button onclick="choosePlan('Standard')">
+Choose
+</button>
+
+</div>
+
+<div class="plan">
+
+<h3>Premium</h3>
+
+<div class="price">₹799</div>
+
+<p>4K Ultra HD</p>
+
+<button onclick="choosePlan('Premium')">
+Choose
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FAQ -->
+
+<section id="faq" class="section">
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq-item">
+
+<div class="question">
+What is StreamVerse?
+</div>
+
+<div class="answer">
+StreamVerse is an OTT streaming platform.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="question">
+Can I cancel anytime?
+</div>
+
+<div class="answer">
+Yes, cancel whenever you want.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="question">
+Where can I watch?
+</div>
+
+<div class="answer">
+Watch on TV, Mobile and Laptop.
+</div>
+
+</div>
+
+</section>
+
+<div id="movieModal" class="modal">
+
+<div class="modal-content">
+
+<h2 id="movieTitle"></h2>
+
+<p>
+Now streaming exclusively on StreamVerse.
+</p>
+
+<button onclick="closeMovieModal()">
+Close
+</button>
+
+</div>
+
+</div>
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+<div class="newsletter-content">
+
+<h2>Stay Updated</h2>
+
+<p>
+Get the latest movies, series and exclusive offers directly in your inbox.
+</p>
+
+<div class="newsletter-box">
+
+<input
+type="email"
+placeholder="Enter your email">
+
+<button onclick="subscribeUser()">
+Subscribe
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="footer-container">
+
+<div>
+<h3>StreamVerse</h3>
+<p>Unlimited Movies & TV Shows.</p>
+</div>
+
+<div>
+<h4>Company</h4>
+<p>About</p>
+<p>Careers</p>
+<p>Press</p>
+</div>
+
+<div>
+<h4>Support</h4>
+<p>Help Center</p>
+<p>Contact Us</p>
+<p>FAQ</p>
+</div>
+
+<div>
+<h4>Legal</h4>
+<p>Privacy Policy</p>
+<p>Terms of Service</p>
+</div>
+
+</div>
+
+<hr>
+
+<p class="copyright">
+© 2025 StreamVerse. All Rights Reserved.
+</p>
+
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+
+<div class="modal-content">
+
+<h2>Login</h2>
+
+<input type="email"
+placeholder="Email">
+
+<input type="password"
+placeholder="Password">
+
+<button onclick="loginUser()">
+Login
+</button>
+
+<button onclick="closeLogin()">
+Close
+</button>
+
+</div>
+
+</div>
+
+<!-- SIGNUP MODAL -->
+
+<div class="modal" id="signupModal">
+
+<div class="modal-content">
+
+<h2>Sign Up</h2>
+
+<input type="text"
+placeholder="Name">
+
+<input type="email"
+placeholder="Email">
+
+<input type="password"
+placeholder="Password">
+
+<button onclick="signupUser()">
+Create Account
+</button>
+
+<button onclick="closeSignup()">
+Close
+</button>
+
+</div>
+
+</div>
+<button id="topBtn" onclick="scrollToTop()">
+⬆
+</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
